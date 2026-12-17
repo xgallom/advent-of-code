@@ -1,0 +1,3 @@
+Seed: nbwqgjfk
+Password start: 1309
+Password length: 16
