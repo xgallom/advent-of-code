@@ -60,6 +60,7 @@ pub fn build(b: *std.Build) void {
         .{ .year = "2026", .task = "08", .root_source_file = "src/2026/task_08.zig" },
         .{ .year = "2026", .task = "09", .root_source_file = "src/2026/task_09.zig" },
         .{ .year = "2026", .task = "10", .root_source_file = "src/2026/task_10.zig" },
+        .{ .year = "2026", .task = "11", .root_source_file = "src/2026/task_11.zig" },
     };
 
     for (exe_configs[0..]) |exe_config| {
