@@ -61,6 +61,7 @@ pub fn build(b: *std.Build) void {
         .{ .year = "2026", .task = "09", .root_source_file = "src/2026/task_09.zig" },
         .{ .year = "2026", .task = "10", .root_source_file = "src/2026/task_10.zig" },
         .{ .year = "2026", .task = "11", .root_source_file = "src/2026/task_11.zig" },
+        .{ .year = "2026", .task = "12", .root_source_file = "src/2026/task_12.zig" },
     };
 
     for (exe_configs[0..]) |exe_config| {
@@ -86,5 +87,16 @@ pub fn build(b: *std.Build) void {
             b.fmt("Run advent of code year {s} task {s}", .{ exe_config.year, exe_config.task }),
         );
         run_step.dependOn(&run_cmd.step);
+
+        const exe_tests = b.addTest(.{
+            .root_module = exe.root_module,
+        });
+        const run_exe_tests = b.addRunArtifact(exe_tests);
+
+        const test_step = b.step(
+            b.fmt("test-{s}-{s}", .{ exe_config.year, exe_config.task }),
+            b.fmt("Run advent of code year {s} task {s} tests", .{ exe_config.year, exe_config.task }),
+        );
+        test_step.dependOn(&run_exe_tests.step);
     }
 }
