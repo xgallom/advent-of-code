@@ -7,7 +7,6 @@ const log = std.log;
 const year = "2026";
 const task = "11";
 
-pub const std_options: std.Options = .{};
 const Lit = i64;
 const Acc = i128;
 const AccU = u128;

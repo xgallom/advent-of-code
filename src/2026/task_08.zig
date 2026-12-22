@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "08";
 
-pub const std_options: std.Options = .{};
 const capacity = 1 << 30;
 const mask = capacity - 1;
 

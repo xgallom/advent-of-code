@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "06";
 
-pub const std_options: std.Options = .{};
 const Map = std.ArrayList(Edges);
 const Net = std.ArrayList(Coords);
 const Edges = [4]u32;

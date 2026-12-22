@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "05";
 
-pub const std_options: std.Options = .{};
 var digit_buf: [128]u8 = undefined;
 
 const max_value = 9999;

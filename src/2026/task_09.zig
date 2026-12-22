@@ -7,19 +7,6 @@ const log = std.log;
 const year = "2026";
 const task = "09";
 
-pub const std_options: std.Options = .{};
-const debug_output = false;
-
-// degree - number of inbound traces
-// free - number of empty or inbound traces
-// free >= degree
-// types:
-// empty free 4 degree 0
-// obstacle free 0 degree 0
-// determined (only 2 free or traces) free == 2
-// connectable (2 traces, any amount of free) degree == 2
-// undeterminable (3 or more traces, or 1 or less free) degree > 2 or free < 2
-
 const Dir = enum {
     r,
     d,
@@ -245,7 +232,6 @@ pub fn main(init: std.process.Init) !void {
     });
 
     data.remap();
-    if (debug_output) log.info("dimensions: {}x{} ({})", .{ data.rows, data.cols, data.rows * data.cols });
     log.info("data:\n{f}", .{data});
 
     var edges_required: u32 = 0;
@@ -258,7 +244,6 @@ pub fn main(init: std.process.Init) !void {
         try resolve(aa, masks);
         try validate(data, masks);
         masks.write(data);
-        if (debug_output) log.info("masks:\n{f}", .{masks});
         log.info("data:\n{f}", .{data});
         const pt = printTime(masks);
         log.info("First star: {}", .{pt});
@@ -269,12 +254,9 @@ pub fn main(init: std.process.Init) !void {
         var edges_on: u32 = undefined;
         var fragments = try makeFragments(aa, &masks, &edges_on);
         defer fragments.deinit(aa);
-        if (debug_output) log.info("fragments:\n{f}", .{fragments});
-        if (debug_output) log.info("edges on: {}/{} ({})", .{ edges_on, edges_required, edges_required - edges_on });
         log.info("solve", .{});
         try solve(gpa, aa, masks, fragments, edges_on, edges_required);
         masks.write(data);
-        if (debug_output) log.info("masks:\n{f}", .{masks});
         log.info("data:\n{f}", .{data});
         const pt = printTime(masks);
         log.info("Second star: {}", .{pt});
@@ -312,7 +294,7 @@ const Masks = struct {
         for (0..self.rows) |y| {
             for (0..self.cols) |x| {
                 const m = self.at(y, x);
-                data.at(y, x).* = m.toSym(if (debug_output) .keep_endpoints else .output);
+                data.at(y, x).* = m.toSym(.output);
             }
         }
     }

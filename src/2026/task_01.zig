@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "01";
 
-pub const std_options: std.Options = .{};
 const invalid_max = std.math.maxInt(u32);
 
 pub fn main(init: std.process.Init) !void {

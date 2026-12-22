@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "07";
 
-pub const std_options: std.Options = .{};
 const max_u32 = std.math.maxInt(u32);
 const max_i32 = std.math.maxInt(i32);
 

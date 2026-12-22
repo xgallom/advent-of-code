@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "02";
 
-pub const std_options: std.Options = .{};
 const invalid_max = std.math.maxInt(u32);
 
 const Waypoint = enum {

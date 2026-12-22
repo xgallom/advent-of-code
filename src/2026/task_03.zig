@@ -6,8 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "03";
 
-pub const std_options: std.Options = .{};
-
 const sym_tree = '#';
 
 const Map = struct {

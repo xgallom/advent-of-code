@@ -6,7 +6,6 @@ const log = std.log;
 const year = "2026";
 const task = "10";
 
-pub const std_options: std.Options = .{};
 const cols = 128;
 const max_regions = 5;
 const max_robots = 12;
